@@ -4,7 +4,8 @@ from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
-CSV = Path(os.environ.get("WINCARE_CSV", Path.home() / "Downloads/Wincare/wincare_visite_anonym.csv"))
+# data/ is ignored by git. Set WINCARE_CSV to read the file from somewhere else.
+CSV = Path(os.environ.get("WINCARE_CSV", ROOT / "data/wincare_visite_anonym.csv"))
 DB = ROOT / "db/wincare.duckdb"
 
 DB.parent.mkdir(exist_ok=True)
