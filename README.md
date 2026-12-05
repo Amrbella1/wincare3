@@ -10,3 +10,5 @@ The data is confidential and is not in this repository.
     .venv/bin/pip install -r requirements.txt
     WINCARE_CSV=/path/to/wincare_visite_anonym.csv .venv/bin/python src/load_data.py
     .venv/bin/python src/check_questions.py
+    .venv/bin/python src/text_to_sql.py "Quanti pazienti hanno il diabete?"
+    .venv/bin/python src/evaluate.py dev    # needs Ollama with llama3.1:8b

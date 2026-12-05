@@ -53,10 +53,9 @@ emoglobina, acido_urico, fe_ecocardio_pct (ejection fraction %), imt_carotideo_m
 ## Free text
 nota_clinica: doctor's note. Never send to external services.
 
-## Question for the evaluation set
-"How many diabetic patients" counts patients, not visits. Decide as a group whether a flag
-means "at any visit" (suggested) or "at the latest visit".
-
 ## Table `pazienti` (one row per patient)
 id_paziente, sesso, n_visite, and every diagnosis and therapy flag (1 = recorded at any visit).
 Use it for "how many patients" questions; use `visite` for visits and measurements.
+
+Diagnosis flags never go back from 1 to 0. Therapy flags can, so in `pazienti` a therapy
+flag means "taken at least once", not "currently taking".
