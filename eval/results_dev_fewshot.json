@@ -1,0 +1,149 @@
+[
+ {
+  "id": "e01",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 3.3,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite"
+ },
+ {
+  "id": "e04",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.1,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE diabete=1"
+ },
+ {
+  "id": "e07",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.2,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE pregresso_infarto=1"
+ },
+ {
+  "id": "e10",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.1,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE bpco=1"
+ },
+ {
+  "id": "e13",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.2,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE tp_antico=1"
+ },
+ {
+  "id": "e16",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.8,
+  "sql": "SELECT count(*) FROM visite WHERE id_paziente IN (SELECT id_paziente FROM pazienti WHERE fumo='attivo')"
+ },
+ {
+  "id": "e19",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 0.8,
+  "sql": "SELECT avg(eta_alla_visita) FROM visite"
+ },
+ {
+  "id": "m01",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 1.6,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE diabete=1 AND ipertensione=1"
+ },
+ {
+  "id": "m04",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 1.4,
+  "sql": "SELECT count(*) FROM pazienti WHERE fibrillazione_atriale=1 AND tp_antico=0"
+ },
+ {
+  "id": "m07",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 1.2,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE n_visita > 5"
+ },
+ {
+  "id": "m10",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 1.6,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE EXTRACT(YEAR FROM data_visita) = 2015"
+ },
+ {
+  "id": "m13",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 1.2,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE ldl > 160"
+ },
+ {
+  "id": "m16",
+  "level": "medium",
+  "status": "wrong",
+  "seconds": 1.6,
+  "sql": "SELECT 100.0*count(*)/count(DISTINCT id_visita) FROM visite WHERE cambio_terapia=1"
+ },
+ {
+  "id": "m19",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 1.2,
+  "sql": "SELECT sesso, count(DISTINCT id_paziente) FROM pazienti GROUP BY sesso"
+ },
+ {
+  "id": "h01",
+  "level": "hard",
+  "status": "wrong",
+  "seconds": 2.0,
+  "sql": "SELECT sesso, 100.0*count(*)/count(DISTINCT id_paziente) FROM pazienti WHERE diabete=1 GROUP BY sesso"
+ },
+ {
+  "id": "h04",
+  "level": "hard",
+  "status": "wrong",
+  "seconds": 1.0,
+  "sql": "SELECT count(*) FROM visite GROUP BY EXTRACT(DECADE FROM data_visita)"
+ },
+ {
+  "id": "h07",
+  "level": "hard",
+  "status": "correct",
+  "seconds": 2.2,
+  "sql": "SELECT count(*) FROM pazienti WHERE ipertensione+diabete+dislipidemia+cardiopatia_ischemica>=3"
+ },
+ {
+  "id": "h10",
+  "level": "hard",
+  "status": "BinderException",
+  "seconds": 2.2,
+  "sql": "SELECT avg(giorni_da_prima_visita / (n_visita - 1)) FROM visite GROUP BY id_paziente HAVING n_visita >= 2"
+ },
+ {
+  "id": "h13",
+  "level": "hard",
+  "status": "BinderException",
+  "seconds": 1.1,
+  "sql": "SELECT count(*) FROM pazienti WHERE eta_alla_visita >= 65"
+ },
+ {
+  "id": "h16",
+  "level": "hard",
+  "status": "wrong",
+  "seconds": 2.2,
+  "sql": "SELECT count(*) FROM pazienti p JOIN visite v USING (id_paziente) WHERE LDL < 70 AND p.cardiopatia_ischemica=1"
+ },
+ {
+  "id": "h19",
+  "level": "hard",
+  "status": "wrong",
+  "seconds": 1.8,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite GROUP BY id_paziente, year(data_visita) HAVING count(*)>1"
+ }
+]

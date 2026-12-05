@@ -3,9 +3,7 @@ import json
 import sys
 import time
 
-import duckdb
-
-from text_to_sql import MODEL, ROOT, connect, run_sql, write_sql
+from text_to_sql import MODEL, ROOT, answer, connect
 
 
 def same_result(got: list, gold: list) -> bool:
@@ -25,18 +23,21 @@ def same_result(got: list, gold: list) -> bool:
     return True
 
 
+# usage: evaluate.py [dev|test] [baseline|fewshot|retry]
 split = sys.argv[1] if len(sys.argv) > 1 else "dev"
+mode = sys.argv[2] if len(sys.argv) > 2 else "retry"
+assert mode in ("baseline", "fewshot", "retry")
 questions = [q for q in json.loads((ROOT / "eval/questions.json").read_text(encoding="utf-8"))
              if q["split"] == split and q["sql"]]   # unanswerable ones come later
 con = connect()
 results = []
 for q in questions:
     start = time.time()
-    sql = write_sql(q["question"])
-    try:
-        status = "correct" if same_result(run_sql(con, sql), con.execute(q["sql"]).fetchall()) else "wrong"
-    except (duckdb.Error, ValueError, TypeError) as error:
-        status = type(error).__name__
+    sql, rows, error = answer(con, q["question"], few_shot=mode != "baseline", retry=mode == "retry")
+    if error:
+        status = error
+    else:
+        status = "correct" if same_result(rows, con.execute(q["sql"]).fetchall()) else "wrong"
     results.append({"id": q["id"], "level": q["level"], "status": status,
                     "seconds": round(time.time() - start, 1), "sql": sql})
     print(q["id"], status)
@@ -45,6 +46,6 @@ for level in ("easy", "medium", "hard"):
     group = [r for r in results if r["level"] == level]
     print(f"{level:7} {sum(r['status'] == 'correct' for r in group)}/{len(group)}")
 total = sum(r["status"] == "correct" for r in results)
-print(f"total   {total}/{len(results)}  model={MODEL}  "
+print(f"total   {total}/{len(results)}  model={MODEL}  mode={mode}  "
       f"mean seconds={sum(r['seconds'] for r in results) / len(results):.1f}")
-(ROOT / f"eval/results_{split}.json").write_text(json.dumps(results, ensure_ascii=False, indent=1))
+(ROOT / f"eval/results_{split}_{mode}.json").write_text(json.dumps(results, ensure_ascii=False, indent=1))

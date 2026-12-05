@@ -1,0 +1,10 @@
+[
+  {"question": "Quanti pazienti hanno avuto un ictus?", "sql": "SELECT count(*) FROM pazienti WHERE pregresso_ictus=1"},
+  {"question": "Quanti pazienti hanno assunto diuretici almeno una volta?", "sql": "SELECT count(*) FROM pazienti WHERE tp_diur=1"},
+  {"question": "Qual è il peso medio nelle visite?", "sql": "SELECT avg(peso_kg) FROM visite"},
+  {"question": "Qual è la percentuale di fumatori attivi tra le visite di uomini e donne?", "sql": "SELECT sesso, 100.0*avg((fumo='attivo')::INT) FROM visite WHERE sesso IN ('M','F') GROUP BY sesso"},
+  {"question": "Quanti pazienti hanno almeno due tra BPCO, scompenso cardiaco e insufficienza renale?", "sql": "SELECT count(*) FROM pazienti WHERE bpco+scompenso_cardiaco+insuff_renale_cronica>=2"},
+  {"question": "Qual è la frequenza cardiaca media nelle visite dei pazienti con fibrillazione atriale?", "sql": "SELECT avg(v.fc_bpm) FROM visite v JOIN pazienti p USING (id_paziente) WHERE p.fibrillazione_atriale=1"},
+  {"question": "Qual è il numero massimo di visite fatte da un paziente in un solo anno?", "sql": "SELECT max(n) FROM (SELECT count(*) AS n FROM visite GROUP BY id_paziente, year(data_visita))"},
+  {"question": "Quanti pazienti hanno aumentato il peso tra la prima e l'ultima visita?", "sql": "SELECT count(*) FROM (SELECT arg_min(peso_kg, n_visita) AS prima, arg_max(peso_kg, n_visita) AS ultima FROM visite GROUP BY id_paziente) WHERE ultima > prima"}
+]

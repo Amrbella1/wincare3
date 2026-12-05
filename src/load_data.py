@@ -31,3 +31,10 @@ FLAGS = "ipertensione diabete dislipidemia cardiopatia_ischemica pregresso_infar
 flag_sql = ", ".join(f"max({f}) AS {f}" for f in FLAGS)
 con.execute(f"CREATE OR REPLACE TABLE pazienti AS SELECT id_paziente, max(sesso) AS sesso, "
             f"count(*) AS n_visite, {flag_sql} FROM visite GROUP BY id_paziente")
+
+# The database used for the model's SQL does not contain free text or residence at all
+SAFE_DB = ROOT / "db/query.duckdb"
+SAFE_DB.unlink(missing_ok=True)
+con.execute(f"ATTACH '{SAFE_DB}' AS safe")
+con.execute("CREATE TABLE safe.visite AS SELECT * EXCLUDE (nota_clinica, residenza_comune, residenza_provincia) FROM visite")
+con.execute("CREATE TABLE safe.pazienti AS SELECT * FROM pazienti")
