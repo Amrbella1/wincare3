@@ -2,9 +2,9 @@
  {
   "id": "e01",
   "level": "easy",
-  "status": "Blocked",
-  "seconds": 5.8,
-  "sql": "SELECT count(DISTINCT id_paziente)"
+  "status": "correct",
+  "seconds": 1.0,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM pazienti"
  },
  {
   "id": "e04",
@@ -31,22 +31,22 @@
   "id": "e13",
   "level": "easy",
   "status": "correct",
-  "seconds": 1.4,
-  "sql": "SELECT COUNT(DISTINCT id_paziente) FROM pazienti WHERE tp_antico = 1"
+  "seconds": 1.3,
+  "sql": "SELECT COUNT(DISTINCT id_paziente) FROM visite WHERE tp_antico = 1"
  },
  {
   "id": "e16",
   "level": "easy",
-  "status": "correct",
-  "seconds": 0.9,
-  "sql": "SELECT COUNT(*) FROM visite WHERE fumo = 'attivo'"
+  "status": "wrong",
+  "seconds": 1.3,
+  "sql": "SELECT COUNT(*) FROM visite WHERE sesso = 'M' AND fumo = 'attivo'"
  },
  {
   "id": "e19",
   "level": "easy",
-  "status": "Blocked",
-  "seconds": 0.6,
-  "sql": "SELECT AVG(eta_alla_visita)"
+  "status": "correct",
+  "seconds": 0.7,
+  "sql": "SELECT avg(eta_alla_visita) FROM visite"
  },
  {
   "id": "m01",
@@ -59,21 +59,21 @@
   "id": "m04",
   "level": "medium",
   "status": "BinderException",
-  "seconds": 2.1,
-  "sql": "SELECT COUNT(DISTINCT id_paziente) \nFROM pazienti \nWHERE fibrillazione_atriale = 1 AND anticoagulanti = 0"
+  "seconds": 2.0,
+  "sql": "SELECT COUNT(DISTINCT id_paziente) FROM pazienti WHERE fibrillazione_atriale = 1 AND anticoagulanti = 0"
  },
  {
   "id": "m07",
   "level": "medium",
   "status": "correct",
-  "seconds": 1.2,
-  "sql": "SELECT COUNT(DISTINCT id_paziente) FROM visite WHERE n_visita > 5"
+  "seconds": 1.3,
+  "sql": "SELECT COUNT(DISTINCT id_paziente) FROM pazienti WHERE n_visite > 5"
  },
  {
   "id": "m10",
   "level": "medium",
   "status": "correct",
-  "seconds": 1.5,
+  "seconds": 1.9,
   "sql": "SELECT COUNT(DISTINCT id_paziente) FROM visite WHERE EXTRACT(YEAR FROM data_visita) = 2015"
  },
  {
@@ -87,63 +87,63 @@
   "id": "m16",
   "level": "medium",
   "status": "correct",
-  "seconds": 1.4,
-  "sql": "SELECT CAST(SUM(cambio_terapia) AS REAL) * 100 / 14145 FROM visite"
+  "seconds": 1.3,
+  "sql": "SELECT 100.0 * avg((cambio_terapia)::INT) FROM visite"
  },
  {
   "id": "m19",
   "level": "medium",
   "status": "correct",
-  "seconds": 1.1,
+  "seconds": 1.2,
   "sql": "SELECT COUNT(DISTINCT id_paziente), sesso FROM pazienti GROUP BY sesso"
  },
  {
   "id": "h01",
   "level": "hard",
-  "status": "Blocked",
-  "seconds": 5.1,
-  "sql": "SELECT CAST(SUM(CASE WHEN sesso = 'M' THEN diabete ELSE 0 END) AS REAL) * 100 / COUNT(DISTINCT id_paziente) AS percentuale_diabetici_m, \n       CAST(SUM(CASE WHEN sesso = 'F' THEN diabete ELSE 0 END) AS REAL) * 100 / COUNT(DISTINCT id_paziente) AS percentuale_diabetici_f"
+  "status": "wrong",
+  "seconds": 3.6,
+  "sql": "SELECT 100.0 * avg(CASE WHEN sesso = 'M' THEN diabete ELSE 0 END) AS percent_men, \n       100.0 * avg(CASE WHEN sesso = 'F' THEN diabete ELSE 0 END) AS percent_women \nFROM visite"
  },
  {
   "id": "h04",
   "level": "hard",
-  "status": "wrong",
-  "seconds": 1.2,
-  "sql": "SELECT COUNT(id_visita) FROM visite GROUP BY EXTRACT(DECADE FROM data_visita)"
+  "status": "Blocked",
+  "seconds": 1.6,
+  "sql": "SELECT COUNT(id_visita) / 10 AS decennio, COUNT(id_visita) FROM visite GROUP BY decennio;"
  },
  {
   "id": "h07",
   "level": "hard",
   "status": "wrong",
-  "seconds": 7.3,
-  "sql": "SELECT COUNT(DISTINCT id_paziente) FROM pazienti WHERE ipertensione = 1 OR diabete = 1 OR dislipidemia = 1 OR cardiopatia_ischemica = 1 GROUP BY id_paziente HAVING COUNT(CASE WHEN ipertensione = 1 THEN 1 END) + COUNT(CASE WHEN diabete = 1 THEN 1 END) + COUNT(CASE WHEN dislipidemia = 1 THEN 1 END) + COUNT(CASE WHEN cardiopatia_ischemica = 1 THEN 1 END) >= 3"
+  "seconds": 4.6,
+  "sql": "SELECT COUNT(DISTINCT id_paziente) FROM visite WHERE id_paziente IN ( SELECT id_paziente FROM visite GROUP BY id_paziente HAVING COUNT(CASE WHEN provenienza IN ('Ipertensione', 'diabete', 'dislipidemia', 'cardiopatia ischemica') THEN 1 END) >= 3 )"
  },
  {
   "id": "h10",
   "level": "hard",
   "status": "wrong",
-  "seconds": 1.6,
-  "sql": "SELECT AVG(giorni_da_prima_visita / 365.25) FROM visite WHERE n_visita > 1"
+  "seconds": 1.4,
+  "sql": "SELECT avg(giorni_da_prima_visita) FROM visite WHERE n_visita >= 2"
  },
  {
   "id": "h13",
   "level": "hard",
   "status": "correct",
-  "seconds": 1.3,
+  "seconds": 1.4,
   "sql": "SELECT COUNT(DISTINCT id_paziente) FROM visite WHERE eta_alla_visita >= 65"
  },
  {
   "id": "h16",
   "level": "hard",
-  "status": "wrong",
-  "seconds": 1.9,
-  "sql": "SELECT COUNT(DISTINCT id_paziente) FROM visite WHERE ldl < 70 AND provenienza = 'Cardiopatia ischemica'"
+  "status": "correct",
+  "seconds": 3.5,
+  "sql": "SELECT COUNT(DISTINCT id_paziente) FROM visite WHERE ldl < 70 AND id_paziente IN ( SELECT id_paziente FROM visite GROUP BY id_paziente HAVING arg_max(cardiopatia_ischemica, n_visita) = 1 )"
  },
  {
   "id": "h19",
   "level": "hard",
-  "status": "BinderException",
-  "seconds": 2.8,
-  "sql": "SELECT COUNT(DISTINCT id_paziente) FROM visite WHERE EXTRACT(YEAR FROM data_visita) = EXTRACT(YEAR FROM LAG(data_visita) OVER (PARTITION BY id_paziente ORDER BY data_visita))"
+  "status": "Blocked",
+  "seconds": 2.9,
+  "sql": "SELECT COUNT(DISTINCT id_paziente) FROM visite WHERE EXTRACT(YEAR FROM data_visita) = EXTRACT(YEAR FROM LAG(data_visita) OVER (PARTITION BY id_paziente ORDER BY n_visita))"
  }
 ]

@@ -21,7 +21,17 @@ PROMPT = ChatPromptTemplate.from_messages([
      "Reply with one SELECT query only: no explanation.\n"
      "Return only the values asked for. Use count, avg or other aggregates.\n"
      "For questions about patients use table `pazienti`, or count(DISTINCT id_paziente).\n"
-     "Percentages go from 0 to 100.\n\n{schema}"),
+     "Percentages go from 0 to 100.\n"
+     "Rules:\n"
+     "- A percentage is 100.0*avg((condition)::INT); do not put that condition in WHERE.\n"
+     "- The number of visits of each patient is pazienti.n_visite.\n"
+     "- A patient's latest value is arg_max(column, n_visita) in a subquery grouped by id_paziente.\n"
+     "- To count the patients or groups that satisfy HAVING, put the grouped query in a subquery "
+     "and count outside it.\n"
+     "- 'At least one visit' needs only WHERE, not HAVING.\n"
+     "- When you group, also select the grouping value. Integer division is //.\n"
+     "- A subquery that is averaged outside must compute one summary per patient, such as max(column).\n"
+     "\n{schema}"),
     ("placeholder", "{history}"),
     ("human", "{question}"),
 ])

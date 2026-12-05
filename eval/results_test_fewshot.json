@@ -1,0 +1,275 @@
+[
+ {
+  "id": "e02",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 54.2,
+  "sql": "SELECT count(*) FROM visite"
+ },
+ {
+  "id": "e03",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.4,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM pazienti WHERE sesso='F'"
+ },
+ {
+  "id": "e05",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.2,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE ipertensione=1"
+ },
+ {
+  "id": "e06",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.2,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE dislipidemia=1"
+ },
+ {
+  "id": "e08",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.3,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE fibrillazione_atriale=1"
+ },
+ {
+  "id": "e09",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.3,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE scompenso_cardiaco=1"
+ },
+ {
+  "id": "e11",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.1,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE tp_stat=1"
+ },
+ {
+  "id": "e12",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.1,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE tp_beta=1"
+ },
+ {
+  "id": "e14",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 1.1,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE tp_insul=1"
+ },
+ {
+  "id": "e15",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 0.8,
+  "sql": "SELECT count(*) FROM visite WHERE cambio_terapia=1"
+ },
+ {
+  "id": "e17",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 0.7,
+  "sql": "SELECT avg(pas_mmhg) FROM visite"
+ },
+ {
+  "id": "e18",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 0.5,
+  "sql": "SELECT avg(ldl) FROM visite"
+ },
+ {
+  "id": "e20",
+  "level": "easy",
+  "status": "correct",
+  "seconds": 0.9,
+  "sql": "SELECT count(*) FROM visite WHERE hba1c IS NOT NULL"
+ },
+ {
+  "id": "m02",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 45.9,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM pazienti WHERE sesso='F' AND diabete=1"
+ },
+ {
+  "id": "m03",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 1.5,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE diabete=1 AND tp_stat=1"
+ },
+ {
+  "id": "m05",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 1.7,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE pregresso_infarto=1 AND tp_antiagg=1"
+ },
+ {
+  "id": "m06",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 2.1,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE ipertensione=1 AND (tp_ace=1 OR tp_sart=1)"
+ },
+ {
+  "id": "m08",
+  "level": "medium",
+  "status": "wrong",
+  "seconds": 1.2,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE n_visita = 1"
+ },
+ {
+  "id": "m09",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 0.7,
+  "sql": "SELECT avg(n_visite) FROM pazienti"
+ },
+ {
+  "id": "m11",
+  "level": "medium",
+  "status": "Blocked",
+  "seconds": 1.7,
+  "sql": "SELECT count(*) FROM visite WHERE data_visita BETWEEN '2010-01-01' AND '2019-12-31'"
+ },
+ {
+  "id": "m12",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 1.3,
+  "sql": "SELECT count(*) FROM visite WHERE pas_mmhg >= 140 OR pad_mmhg >= 90"
+ },
+ {
+  "id": "m14",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 1.4,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE fe_ecocardio_pct < 40"
+ },
+ {
+  "id": "m15",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 42.3,
+  "sql": "SELECT 100.0*avg(diabete::INT) FROM pazienti"
+ },
+ {
+  "id": "m17",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 0.9,
+  "sql": "SELECT avg(bmi) FROM visite WHERE sesso='M'"
+ },
+ {
+  "id": "m18",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 0.9,
+  "sql": "SELECT provenienza, count(*) FROM visite GROUP BY provenienza"
+ },
+ {
+  "id": "m20",
+  "level": "medium",
+  "status": "correct",
+  "seconds": 0.8,
+  "sql": "SELECT fumo, count(*) FROM visite GROUP BY fumo"
+ },
+ {
+  "id": "h02",
+  "level": "hard",
+  "status": "Blocked",
+  "seconds": 2.0,
+  "sql": "SELECT avg(pas_mmhg) FROM visite WHERE diabete=1 UNION SELECT avg(pas_mmhg) FROM visite WHERE diabete=0"
+ },
+ {
+  "id": "h03",
+  "level": "hard",
+  "status": "Blocked",
+  "seconds": 1.3,
+  "sql": "SELECT avg(lld) FROM (SELECT lld, tp_stat FROM visite) GROUP BY tp_stat"
+ },
+ {
+  "id": "h05",
+  "level": "hard",
+  "status": "correct",
+  "seconds": 1.4,
+  "sql": "SELECT year(data_visita) FROM visite GROUP BY year(data_visita) ORDER BY count(*) DESC LIMIT 1"
+ },
+ {
+  "id": "h06",
+  "level": "hard",
+  "status": "correct",
+  "seconds": 1.4,
+  "sql": "SELECT provenienza FROM visite GROUP BY provenienza ORDER BY avg(pas_mmhg) DESC LIMIT 1"
+ },
+ {
+  "id": "h08",
+  "level": "hard",
+  "status": "correct",
+  "seconds": 2.0,
+  "sql": "SELECT 100.0*avg((tp_diur=1)::INT) FROM pazienti WHERE scompenso_cardiaco=1"
+ },
+ {
+  "id": "h09",
+  "level": "hard",
+  "status": "correct",
+  "seconds": 51.3,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE data_visita < '2000-01-01'"
+ },
+ {
+  "id": "h11",
+  "level": "hard",
+  "status": "correct",
+  "seconds": 3.4,
+  "sql": "SELECT count(*) FROM (SELECT arg_min(pas_mmhg, n_visita) AS prima, arg_max(pas_mmhg, n_visita) AS ultima FROM visite GROUP BY id_paziente) WHERE prima >= 140 AND ultima < 140"
+ },
+ {
+  "id": "h12",
+  "level": "hard",
+  "status": "BinderException",
+  "seconds": 1.0,
+  "sql": "SELECT avg(eta_alla_visita) FROM pazienti"
+ },
+ {
+  "id": "h14",
+  "level": "hard",
+  "status": "wrong",
+  "seconds": 1.9,
+  "sql": "SELECT eta_alla_visita // 10, avg(pas_mmhg) FROM visite GROUP BY eta_alla_visita // 10"
+ },
+ {
+  "id": "h15",
+  "level": "hard",
+  "status": "wrong",
+  "seconds": 1.7,
+  "sql": "SELECT year(data_visita) FROM visite GROUP BY year(data_visita) HAVING year(data_visita) >= 2020"
+ },
+ {
+  "id": "h17",
+  "level": "hard",
+  "status": "correct",
+  "seconds": 1.7,
+  "sql": "SELECT provenienza, 100.0*avg((cambio_terapia=1)::INT) FROM visite GROUP BY provenienza"
+ },
+ {
+  "id": "h18",
+  "level": "hard",
+  "status": "correct",
+  "seconds": 1.5,
+  "sql": "SELECT sesso, avg(n_classi_farmaci) FROM visite WHERE sesso IN ('M','F') GROUP BY sesso"
+ },
+ {
+  "id": "h20",
+  "level": "hard",
+  "status": "wrong",
+  "seconds": 2.2,
+  "sql": "SELECT avg(egfr) FROM visite WHERE id_paziente IN (SELECT id_paziente FROM pazienti WHERE insuff_renale_cronica=1)"
+ }
+]

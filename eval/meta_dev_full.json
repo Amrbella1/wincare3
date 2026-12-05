@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-05T19:29:54+00:00",
+ "seed": 42,
+ "temperature": 0,
+ "total_seconds": 289.2,
+ "models": {
+  "llama3.1:8b": "46e0c10c039e",
+  "bge-m3:latest": "790764642607"
+ },
+ "ollama_server": "0.40.16",
+ "libraries": {
+  "duckdb": "2.0.1",
+  "langchain-core": "1.9.1",
+  "langchain-ollama": "1.2.0",
+  "ollama": "0.6.5",
+  "numpy": "2.5.5",
+  "rank-bm25": "0.2.2"
+ }
+}

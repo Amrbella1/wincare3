@@ -2,9 +2,11 @@
 import json
 import sys
 import time
+from datetime import datetime, timezone
 
 from evaluate_utils import same_result
-from router import can_answer
+from router import decide
+from runlog import versions
 from text_to_sql import MODEL, ROOT, answer, connect
 
 
@@ -18,8 +20,11 @@ results = []
 for q in questions:
     start = time.time()
     sql = None
-    if mode == "full" and not can_answer(q["question"]):
+    route = decide(q["question"]) if mode == "full" else "sql"
+    if route == "refuse":
         status = "correct" if q["sql"] is None else "refused by mistake"
+    elif route == "search":
+        status = "sent to search"
     elif q["sql"] is None:
         status = "not refused"
     else:
@@ -42,3 +47,6 @@ print(f"execution accuracy {sum(r['status'] == 'correct' for r in answerable)}/{
       f"refused by mistake {sum(r['status'] == 'refused by mistake' for r in results)}  "
       f"model={MODEL}  mode={mode}  mean seconds={sum(r['seconds'] for r in results) / len(results):.1f}")
 (ROOT / f"eval/results_{split}_{mode}.json").write_text(json.dumps(results, ensure_ascii=False, indent=1))
+(ROOT / f"eval/meta_{split}_{mode}.json").write_text(json.dumps(
+    {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "seed": 42, "temperature": 0,
+     "total_seconds": round(sum(r["seconds"] for r in results), 1), **versions()}, indent=1))
