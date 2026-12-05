@@ -11,5 +11,7 @@ The data is confidential and is not in this repository.
     mkdir -p data && cp /path/to/wincare_visite_anonym.csv data/
     .venv/bin/python src/load_data.py
     .venv/bin/python src/check_questions.py
-    .venv/bin/python src/text_to_sql.py "Quanti pazienti hanno il diabete?"
-    .venv/bin/python src/evaluate.py dev    # needs Ollama with llama3.1:8b
+    .venv/bin/python src/assistant.py "Quanti pazienti hanno il diabete?"
+    .venv/bin/python src/evaluate.py dev                  # needs Ollama with llama3.1:8b
+    .venv/bin/python src/check_guardrails.py
+    .venv/bin/python src/check_router.py 3

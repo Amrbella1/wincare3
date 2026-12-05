@@ -31,7 +31,7 @@ assert not bad, f"numeric columns read as text: {bad}"
 FLAGS = "ipertensione diabete dislipidemia cardiopatia_ischemica pregresso_infarto fibrillazione_atriale scompenso_cardiaco insuff_renale_cronica pregresso_ictus bpco tp_diur tp_beta tp_ace tp_sart tp_ca tp_alfa tp_stat tp_antiagg tp_antico tp_antiar tp_orali tp_insul tp_fibr".split()
 flag_sql = ", ".join(f"max({f}) AS {f}" for f in FLAGS)
 con.execute(f"CREATE OR REPLACE TABLE pazienti AS SELECT id_paziente, max(sesso) AS sesso, "
-            f"count(*) AS n_visite, {flag_sql} FROM visite GROUP BY id_paziente")
+            f"count(*) AS n_visite, arg_max(fumo, n_visita) AS fumo_ultimo, {flag_sql} FROM visite GROUP BY id_paziente")
 
 # The database used for the model's SQL does not contain free text or residence at all
 SAFE_DB = ROOT / "db/query.duckdb"

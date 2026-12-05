@@ -54,7 +54,8 @@ emoglobina, acido_urico, fe_ecocardio_pct (ejection fraction %), imt_carotideo_m
 nota_clinica: doctor's note. Never send to external services.
 
 ## Table `pazienti` (one row per patient)
-id_paziente, sesso, n_visite, and every diagnosis and therapy flag (1 = recorded at any visit).
+id_paziente, sesso, n_visite, fumo_ultimo (smoking at the latest visit: no, attivo, ex;
+use it for "who smokes now" or "ex smokers"), and every diagnosis and therapy flag (1 = recorded at any visit).
 Use it for "how many patients" questions; use `visite` for visits and measurements.
 
 Diagnosis flags never go back from 1 to 0. Therapy flags can, so in `pazienti` a therapy

@@ -7,8 +7,11 @@ from pathlib import Path
 os.environ["LANGSMITH_TRACING"] = "false"   # never send prompts to external services
 
 import duckdb
+import sqlglot
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_ollama import ChatOllama
+
+from guardrails import guard, hide_small_groups
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = "llama3.1:8b"
@@ -45,25 +48,19 @@ def write_sql(question: str, few_shot: bool = True, previous: list = ()) -> str:
     return (block.group(1) if block else reply).strip()
 
 
-def check_sql(sql: str) -> None:
-    """Raise ValueError unless this is a single SELECT."""
-    statements = duckdb.extract_statements(sql)
-    if len(statements) != 1 or statements[0].type != duckdb.StatementType.SELECT:
-        raise ValueError("only one SELECT is allowed")
-
-
-def run_sql(con, sql: str) -> list:
-    check_sql(sql)
-    return con.execute(sql).fetchall()
+def run_sql(con, sql: str):
+    """Run a query through the guardrails. Returns (visible rows, number of hidden groups)."""
+    safe_sql, extra = guard(sql)
+    return hide_small_groups(con.execute(safe_sql).fetchall(), extra)
 
 
 def answer(con, question: str, few_shot: bool = True, retry: bool = True):
-    """Return (sql, rows, error name). If the query fails, the model gets one more try."""
+    """Return (sql, (rows, hidden), error name). If the query fails, the model gets one more try."""
     sql = write_sql(question, few_shot)
     for attempt in range(2):
         try:
             return sql, run_sql(con, sql), None
-        except (duckdb.Error, ValueError) as error:
+        except (duckdb.Error, ValueError, sqlglot.errors.SqlglotError) as error:
             if attempt or not retry:
                 return sql, None, type(error).__name__
             # Only these messages are about the query itself; others could quote data values
@@ -71,10 +68,3 @@ def answer(con, question: str, few_shot: bool = True, retry: bool = True):
             reason = str(error) if isinstance(error, safe) else type(error).__name__
             fix = f"That query failed: {reason}\nWrite a corrected query for: {question}"
             sql = write_sql(fix, few_shot, [("human", question), ("ai", sql)])
-
-
-if __name__ == "__main__":
-    import sys
-    sql, rows, error = answer(connect(), sys.argv[1])
-    print(sql)
-    print(f"not executed: {error}" if error else rows[:20])

@@ -31,21 +31,21 @@
   "id": "e13",
   "level": "easy",
   "status": "correct",
-  "seconds": 1.2,
+  "seconds": 1.3,
   "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE tp_antico=1"
  },
  {
   "id": "e16",
   "level": "easy",
   "status": "correct",
-  "seconds": 1.7,
-  "sql": "SELECT count(*) FROM visite WHERE id_paziente IN (SELECT id_paziente FROM pazienti WHERE fumo='attivo')"
+  "seconds": 1.9,
+  "sql": "SELECT count(*) FROM visite WHERE id_paziente IN (SELECT id_paziente FROM pazienti WHERE fumo_ultimo='attivo')"
  },
  {
   "id": "e19",
   "level": "easy",
   "status": "correct",
-  "seconds": 0.7,
+  "seconds": 0.8,
   "sql": "SELECT avg(eta_alla_visita) FROM visite"
  },
  {
@@ -65,9 +65,9 @@
  {
   "id": "m07",
   "level": "medium",
-  "status": "correct",
-  "seconds": 1.2,
-  "sql": "SELECT count(DISTINCT id_paziente) FROM visite WHERE n_visita > 5"
+  "status": "wrong",
+  "seconds": 1.6,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite GROUP BY id_paziente HAVING count(*) > 5"
  },
  {
   "id": "m10",
@@ -87,7 +87,7 @@
   "id": "m16",
   "level": "medium",
   "status": "wrong",
-  "seconds": 1.6,
+  "seconds": 1.7,
   "sql": "SELECT 100.0*count(*)/count(DISTINCT id_visita) FROM visite WHERE cambio_terapia=1"
  },
  {
@@ -101,49 +101,49 @@
   "id": "h01",
   "level": "hard",
   "status": "wrong",
-  "seconds": 2.0,
+  "seconds": 2.1,
   "sql": "SELECT sesso, 100.0*count(*)/count(DISTINCT id_paziente) FROM pazienti WHERE diabete=1 GROUP BY sesso"
  },
  {
   "id": "h04",
   "level": "hard",
   "status": "wrong",
-  "seconds": 1.0,
-  "sql": "SELECT count(*) FROM visite GROUP BY EXTRACT(DECADE FROM data_visita)"
+  "seconds": 2.7,
+  "sql": "SELECT count(*) FROM visite GROUP BY EXTRACT(YEAR FROM data_visita) / 10 * 10"
  },
  {
   "id": "h07",
   "level": "hard",
   "status": "correct",
-  "seconds": 2.1,
+  "seconds": 2.2,
   "sql": "SELECT count(*) FROM pazienti WHERE ipertensione+diabete+dislipidemia+cardiopatia_ischemica>=3"
  },
  {
   "id": "h10",
   "level": "hard",
   "status": "BinderException",
-  "seconds": 5.9,
-  "sql": "SELECT avg(giorni_da_prima_visita / (n_visita - 1)) FROM (SELECT id_paziente, giorni_da_prima_visita, n_visita FROM visite) GROUP BY id_paziente HAVING n_visita >= 2"
+  "seconds": 5.6,
+  "sql": "SELECT avg(giorni_da_prima_visita) / 365.25 FROM (SELECT id_paziente, giorni_da_prima_visita FROM visite GROUP BY id_paziente HAVING count(*) >= 2)"
  },
  {
   "id": "h13",
   "level": "hard",
   "status": "BinderException",
-  "seconds": 2.7,
-  "sql": "SELECT count(*) FROM pazienti WHERE anno_nascita <= 1961"
+  "seconds": 2.9,
+  "sql": "SELECT count(*) FROM pazienti WHERE anno_nascita <= 1962"
  },
  {
   "id": "h16",
   "level": "hard",
   "status": "wrong",
-  "seconds": 2.1,
-  "sql": "SELECT count(*) FROM pazienti p JOIN visite v USING (id_paziente) WHERE LDL < 70 AND p.cardiopatia_ischemica=1"
+  "seconds": 3.1,
+  "sql": "SELECT count(*) FROM pazienti WHERE id_paziente IN (SELECT id_paziente FROM visite WHERE ldl < 70 GROUP BY id_paziente HAVING count(*) > 1) AND cardiopatia_ischemica=1"
  },
  {
   "id": "h19",
   "level": "hard",
   "status": "wrong",
-  "seconds": 1.8,
-  "sql": "SELECT count(DISTINCT id_paziente) FROM visite GROUP BY id_paziente, year(data_visita) HAVING count(*)>1"
+  "seconds": 1.9,
+  "sql": "SELECT count(DISTINCT id_paziente) FROM visite GROUP BY id_paziente, year(data_visita) HAVING count(*) > 1"
  }
 ]

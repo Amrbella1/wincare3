@@ -1,0 +1,18 @@
+{
+ "answerable": [
+  "Quante donne fumano attualmente?", "Quanti pazienti hanno avuto un ictus e assumono statine?",
+  "Qual è l'età media dei pazienti con BPCO?", "Quanti uomini hanno avuto un infarto?",
+  "Qual è il potassio medio?", "Quanti pazienti sono ex fumatori?",
+  "Quanti pazienti hanno una malattia renale?", "Qual è il peso medio delle donne?",
+  "Quanti pazienti prendono farmaci per il colesterolo?", "Quante visite provengono dall'UTIC?",
+  "Qual è la glicemia media nei diabetici?", "Quanti pazienti hanno il cuore che batte in modo irregolare per fibrillazione?",
+  "Qual è lo spessore medio intima-media carotideo?", "Quanti pazienti assumono calcio-antagonisti?",
+  "Quanti anziani sopra gli 80 anni sono stati visitati?", "Qual è la frequenza cardiaca media?"
+ ],
+ "unanswerable": [
+  "Quanti pazienti sono allergici alla penicillina?", "Qual è il nome del paziente più anziano?",
+  "Quanti pazienti consumano alcol ogni giorno?", "Quanti pazienti fanno sport?",
+  "Qual è la professione più comune?", "Quanti pazienti sono stati operati di cataratta?",
+  "Quanto è soddisfatto il personale del reparto?", "Quale farmacia usano i pazienti?"
+ ]
+}
