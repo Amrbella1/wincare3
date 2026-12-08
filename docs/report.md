@@ -54,8 +54,26 @@ h03 invalid column reference. Nothing was changed after seeing them.
 These sets are small and written by us: they show the parts work, not how accurate they are
 on real notes.
 
-**Search precision on real notes: not yet measured.** It needs a person to read the results
-(`src/judge_search.py`).
+### Search precision on real notes
+One team member judged the top 5 notes of each method for 5 queries (`src/judge_search.py`;
+only scores are saved, in `eval/search_precision.jsonl`). Relevant = the note says the patient
+has or had the finding; denied findings and relatives' findings are not relevant.
+
+| Query | BM25 | Dense | Hybrid |
+|---|---|---|---|
+| dolore toracico | 0.80 | 0.60 | 1.00 |
+| dispnea (judged twice, mean) | 0.20 | 1.00 | 0.90 |
+| palpitazioni | 0.00 (no note found) | 1.00 | 1.00 |
+| mancanza di fiato | 0.60 | 0.60 | 1.00 |
+| gambe gonfie | 0.00 (no note found) | 0.60 | 0.60 |
+| **Mean precision@5** | **0.32** | **0.76** | **0.90** |
+
+- Hybrid, the method the assistant uses, was best or tied on every query.
+- BM25 found no note for "palpitazioni" or "gambe gonfie": the notes use other words.
+  The same weakness affects the word count, which reported under 10 patients for "palpitazioni".
+- The two judgments of "dispnea" differed on one hybrid note (1.00 vs 0.80), so a single
+  judge is not fully consistent.
+- 5 queries, one judge, top 5 only: a small check. Recall was not measured.
 
 ## 5. Reproducibility
 - Seed 42, temperature 0.
@@ -70,7 +88,8 @@ on real notes.
 ## 6. Limits
 - Hard questions remain weakest (8/13).
 - Hiding small groups does not stop someone comparing several allowed counts.
-- Word matching misses synonyms and abbreviations; the negation rule is simple.
+- Word matching misses synonyms and abbreviations (BM25 found nothing for two of five queries);
+  the negation rule is simple and works sentence by sentence.
 - The model check covers 30 notes, so its count is not a total.
 - Gold queries and the data dictionary are ours and have not been checked by a clinician.
 

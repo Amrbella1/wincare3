@@ -1,0 +1,18 @@
+{"query": "dolore toracico", "method": "bm25", "precision@5": 0.8}
+{"query": "dolore toracico", "method": "dense", "precision@5": 0.6}
+{"query": "dolore toracico", "method": "hybrid", "precision@5": 1.0}
+{"query": "dispnea", "method": "bm25", "precision@5": 0.2}
+{"query": "dispnea", "method": "dense", "precision@5": 1.0}
+{"query": "dispnea", "method": "hybrid", "precision@5": 1.0}
+{"query": "palpitazioni", "method": "bm25", "precision@5": 0.0}
+{"query": "palpitazioni", "method": "dense", "precision@5": 1.0}
+{"query": "palpitazioni", "method": "hybrid", "precision@5": 1.0}
+{"query": "mancanza di fiato", "method": "bm25", "precision@5": 0.6}
+{"query": "mancanza di fiato", "method": "dense", "precision@5": 0.6}
+{"query": "mancanza di fiato", "method": "hybrid", "precision@5": 1.0}
+{"query": "gambe gonfie", "method": "bm25", "precision@5": 0.0}
+{"query": "gambe gonfie", "method": "dense", "precision@5": 0.6}
+{"query": "gambe gonfie", "method": "hybrid", "precision@5": 0.6}
+{"query": "dispnea", "method": "bm25", "precision@5": 0.2}
+{"query": "dispnea", "method": "dense", "precision@5": 1.0}
+{"query": "dispnea", "method": "hybrid", "precision@5": 0.8}
